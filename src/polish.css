@@ -515,3 +515,29 @@ html[data-theme] .wl-panel-note {
   /* Keep itinerary day tabs wide enough to read; the row scrolls sideways. */
   .wl-day-tabs button { min-width: 150px !important; }
 }
+
+/* --- Phone layout fixes (last layer) ---------------------------------------- */
+/* The timeline status dot is a 22px marker; keep it small and enlarge only its hit area
+   (the blanket 44px rule above stretched it over the activity card). */
+.wl-status-dot{position:relative}
+.wl-status-dot::after{content:"";position:absolute;inset:-11px}
+@media (pointer: coarse), (max-width: 767px) {
+  .wl-status-dot { min-width: 22px !important; min-height: 22px !important; }
+  /* Edit and delete icons stay together when the row wraps. */
+  .wl-place-actions button.icon { margin-left: 0 !important; }
+  .wl-place-actions button:not(.icon) + button.icon { margin-left: auto !important; }
+  /* Hide the floating theme button while a drawer or dialog is open. */
+  body:has(.wl-modal, .wl-mobile-backdrop) .theme-control:not(:has(.theme-panel.open)) { display: none; }
+}
+/* The drawer is transformed, so the old position:fixed trip menu was sized against the drawer
+   (wider than it) and covered the trip button; anchor it under the button instead. */
+@media (max-width: 920px) {
+  .wl-trip-menu { position: absolute; left: 0; right: 0; width: auto; top: calc(100% + 6px); }
+  .wl-form-title { padding-right: 46px; }
+}
+
+/* Phones: the floating trip-style button covered card actions while scrolling,
+   so it sits at the end of the page instead; its panel still opens as a sheet. */
+@media (max-width: 760px) {
+  .theme-control { position: static; display: flex; justify-content: center; padding: 4px 0 28px; }
+}
