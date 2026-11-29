@@ -523,7 +523,10 @@ html[data-theme] .wl-panel-note {
 .wl-status-dot::after{content:"";position:absolute;inset:-11px}
 @media (pointer: coarse), (max-width: 767px) {
   .wl-status-dot { min-width: 22px !important; min-height: 22px !important; }
-  /* Edit and delete icons stay together when the row wraps. */
+  /* Phones: the two text actions share the first row; edit and delete sit together
+     on the right of the second, instead of delete wrapping on its own. */
+  .wl-place-actions { flex-wrap: wrap; }
+  .wl-place-actions button:not(.icon) { flex: 1 1 calc(50% - 4px); }
   .wl-place-actions button.icon { margin-left: 0 !important; }
   .wl-place-actions button:not(.icon) + button.icon { margin-left: auto !important; }
   /* Hide the floating theme button while a drawer or dialog is open. */
